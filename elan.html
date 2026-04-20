@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ÉLAN | THE MOVEMENT</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter:wght@400;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #000000;
+            --accent: #ccff00; 
+            --text: #ffffff;
+            --font-heavy: 'Syne', sans-serif;
+            /* The Secret to Alignment: Global Side Padding */
+            --gutter: 7%; 
+        }
+
+        /* Essential Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* --- LAYOUT CONTAINERS --- */
+        .container {
+            width: 100%;
+            max-width: 1400px; /* Limits width on iPads/Laptops to keep it pro */
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding-top: 15vh;
+            padding-bottom: 10vh;
+        }
+
+        .tagline-top {
+            font-family: var(--font-heavy);
+            font-size: clamp(0.7rem, 2vw, 0.85rem);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heavy);
+            font-size: clamp(4rem, 18vw, 16rem);
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            line-height: 0.8;
+            margin-left: -5px; /* Optical alignment for heavy letters */
+        }
+
+        /* --- MARQUEE (The only element that breaks the container) --- */
+        .marquee {
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+            padding: 1.5rem 0;
+            overflow: hidden;
+            background: #050505;
+            margin-top: 4rem;
+        }
+
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            animation: scroll 25s linear infinite;
+        }
+
+        .marquee-track h2 {
+            font-family: var(--font-heavy);
+            font-size: clamp(2rem, 10vw, 5rem);
+            text-transform: uppercase;
+            padding: 0 1.5rem;
+            -webkit-text-stroke: 1px var(--text);
+            color: transparent;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* --- CONTENT SECTION --- */
+        .content-section {
+            padding: 15vh 0;
+        }
+
+        .content-section h2 {
+            font-family: var(--font-heavy);
+            font-size: clamp(2.5rem, 11vw, 8rem);
+            text-transform: uppercase;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .content-section p {
+            max-width: 500px;
+            color: #888;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.5;
+        }
+
+        /* --- CONTACT BLOCK (Aligned & Responsive) --- */
+        .contact-block {
+            background: var(--accent);
+            color: #000;
+            padding: 12vh 0;
+        }
+
+        .contact-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        @media (min-width: 1024px) {
+            .contact-flex {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-end;
+            }
+            .contact-text, .contact-form { flex: 1; }
+        }
+
+        .contact-text h3 {
+            font-family: var(--font-heavy);
+            font-size: clamp(3rem, 8vw, 5rem);
+            text-transform: uppercase;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-text p {
+            max-width: 400px;
+            font-weight: 600;
+        }
+
+        /* FORM ALIGNMENT */
+        .form-item {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-item label {
+            display: block;
+            font-family: var(--font-heavy);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .input-line {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid #000;
+            font-family: var(--font-heavy);
+            font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+            color: #000;
+            padding: 10px 0;
+            outline: none;
+            border-radius: 0;
+            text-transform: uppercase;
+        }
+
+        .btn-black {
+            width: 100%;
+            background: #000;
+            color: var(--accent);
+            border: none;
+            padding: 1.2rem;
+            font-family: var(--font-heavy);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .btn-black { width: auto; padding: 1.2rem 5rem; }
+        }
+
+        /* FOOTER ALIGNMENT */
+        footer {
+            padding: 4rem 0;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-heavy);
+            font-size: 0.65rem;
+            color: #444;
+            letter-spacing: 2px;
+        }
+
+        /* Reveal Logic */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease-out; }
+        .active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+
+    <section class="container hero">
+        <p class="tagline-top reveal">The movement for the movement</p>
+        <h1 class="reveal">ÉLAN<br>RUN CLUB</h1>
+    </section>
+
+    <div class="marquee">
+        <div class="marquee-track">
+            <h2>Pace Dictates the Mood</h2>
+            <h2>Take the City</h2>
+            <h2>Unstoppable</h2>
+            <h2>Pace Dictates the Mood</h2>
+            <h2>Take the City</h2>
+            <h2>Unstoppable</h2>
+        </div>
+    </div>
+
+    <section class="container content-section">
+        <h2 class="reveal">Something is <br> <span style="color:var(--accent)">Cooking</span></h2>
+        <p class="reveal">
+            We are redefining what it means to move in the city. High energy, zero ego. Stay synced for the next coordinate drop.
+        </p>
+    </section>
+
+    <div class="contact-block">
+        <div class="container contact-flex">
+            
+            <div class="contact-text reveal">
+                <h3>GET IN <br> THE LOOP.</h3>
+                <p>Secret meetups and club coordinates sent via SMS and Email only.</p>
+            </div>
+
+            <form class="contact-form reveal" action="https://formspree.io/f/xgorlwga" method="POST">
+                <div class="form-item">
+                    <label>E-Mail Address</label>
+                    <input type="email" name="email" class="input-line" placeholder="YOU@EMAIL.COM" required>
+                </div>
+                <div class="form-item">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" class="input-line" placeholder="+1 000 000 0000" required>
+                </div>
+                <button type="submit" class="btn-black">Register Interest</button>
+            </form>
+
+        </div>
+    </div>
+
+    <footer class="container">
+        <div>ÉLAN © 2026</div>
+        <div style="color: var(--accent);">001 // MOVT</div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
